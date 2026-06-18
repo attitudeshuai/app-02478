@@ -1,0 +1,75 @@
+# ==================== Java / Maven ====================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+logs/
+
+# Package files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ==================== Node.js / Frontend ====================
+node_modules/
+dist/
+build/
+.npm
+.eslintcache
+.parcel-cache
+.next/
+.nuxt/
+.output/
+.cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# ==================== macOS ====================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ==================== Windows ====================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==================== Linux ====================
+*~
+
+# ==================== Docker ====================
+docker-compose.override.yml
+
+# ==================== Misc ====================
+*.bak
+*.tmp
+*.temp
