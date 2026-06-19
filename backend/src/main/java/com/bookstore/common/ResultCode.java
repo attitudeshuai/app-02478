@@ -34,7 +34,10 @@ public enum ResultCode {
     ORDER_ALREADY_PAID(5002, "订单已支付"),
     ORDER_STATUS_ERROR(5003, "订单状态错误"),
     
-    ADDRESS_NOT_FOUND(6001, "地址不存在");
+    ADDRESS_NOT_FOUND(6001, "地址不存在"),
+    
+    FAVORITE_ALREADY_EXISTS(7001, "该图书已在收藏列表中"),
+    FAVORITE_NOT_FOUND(7002, "收藏记录不存在");
 
     private final Integer code;
     private final String message;
