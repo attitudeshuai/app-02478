@@ -30,6 +30,9 @@ public enum ResultCode {
     CART_ITEM_NOT_FOUND(4001, "购物车项不存在"),
     CART_EMPTY(4002, "购物车为空"),
     
+    FAVORITE_ALREADY_EXISTS(4501, "该图书已收藏"),
+    FAVORITE_NOT_FOUND(4502, "收藏记录不存在"),
+    
     ORDER_NOT_FOUND(5001, "订单不存在"),
     ORDER_ALREADY_PAID(5002, "订单已支付"),
     ORDER_STATUS_ERROR(5003, "订单状态错误"),
