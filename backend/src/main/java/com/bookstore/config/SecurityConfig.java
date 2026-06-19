@@ -30,7 +30,7 @@ import java.util.List;
  * 
  * 角色权限说明：
  * - ROLE_VISITOR（游客）：仅可访问图书浏览、图书详情、分类列表接口
- * - ROLE_USER（普通用户）：可访问购物车、订单、地址相关接口
+ * - ROLE_USER（普通用户）：可访问购物车、订单、地址、收藏相关接口
  * - ROLE_ADMIN（管理员）：仅可访问后台管理接口（用户/图书/订单管理）
  * 
  * @author bookstore
@@ -90,11 +90,12 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.GET, "/api/books/**").hasAnyRole("VISITOR", "USER", "ADMIN")
                     .requestMatchers(HttpMethod.GET, "/api/categories/**").hasAnyRole("VISITOR", "USER", "ADMIN")
                     
-                    // ========== 购物车、订单、地址接口（仅ROLE_USER可访问） ==========
-                    // 游客不能使用购物车、下单、管理地址功能
+                    // ========== 购物车、订单、地址、收藏接口（仅ROLE_USER可访问） ==========
+                    // 游客不能使用购物车、下单、管理地址、收藏功能
                     .requestMatchers("/api/cart/**").hasRole("USER")
                     .requestMatchers("/api/orders/**").hasRole("USER")
                     .requestMatchers("/api/addresses/**").hasRole("USER")
+                    .requestMatchers("/api/favorites/**").hasRole("USER")
                     
                     // ========== 管理后台接口（仅ROLE_ADMIN可访问） ==========
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")

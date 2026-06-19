@@ -9,6 +9,7 @@ USE bookstore;
 -- 删除已存在的表（按外键依赖顺序）
 DROP TABLE IF EXISTS `order_item`;
 DROP TABLE IF EXISTS `order_info`;
+DROP TABLE IF EXISTS `user_favorite`;
 DROP TABLE IF EXISTS `shopping_cart`;
 DROP TABLE IF EXISTS `user_address`;
 DROP TABLE IF EXISTS `book_info`;
@@ -135,6 +136,23 @@ CREATE TABLE `order_item` (
     CONSTRAINT `fk_item_order` FOREIGN KEY (`order_id`) REFERENCES `order_info` (`id`) ON DELETE CASCADE,
     CONSTRAINT `fk_item_book` FOREIGN KEY (`book_id`) REFERENCES `book_info` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单项明细表';
+
+-- ============================================================
+-- 8. 用户收藏表
+-- ============================================================
+CREATE TABLE `user_favorite` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '收藏记录ID',
+    `user_id` BIGINT NOT NULL COMMENT '用户ID',
+    `book_id` BIGINT NOT NULL COMMENT '图书ID',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_user_book` (`user_id`, `book_id`),
+    KEY `idx_user_id` (`user_id`),
+    KEY `idx_book_id` (`book_id`),
+    CONSTRAINT `fk_favorite_user` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_favorite_book` FOREIGN KEY (`book_id`) REFERENCES `book_info` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户收藏表';
 
 -- ============================================================
 -- 初始化测试数据
