@@ -9,6 +9,7 @@ USE bookstore;
 -- 删除已存在的表（按外键依赖顺序）
 DROP TABLE IF EXISTS `order_item`;
 DROP TABLE IF EXISTS `order_info`;
+DROP TABLE IF EXISTS `user_favorite`;
 DROP TABLE IF EXISTS `shopping_cart`;
 DROP TABLE IF EXISTS `user_address`;
 DROP TABLE IF EXISTS `book_info`;
@@ -97,7 +98,23 @@ CREATE TABLE `shopping_cart` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='购物车表';
 
 -- ============================================================
--- 6. 订单表
+-- 6. 用户收藏表
+-- ============================================================
+CREATE TABLE `user_favorite` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '收藏记录ID',
+    `user_id` BIGINT NOT NULL COMMENT '用户ID',
+    `book_id` BIGINT NOT NULL COMMENT '图书ID',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_user_book` (`user_id`, `book_id`),
+    KEY `idx_book_id` (`book_id`),
+    CONSTRAINT `fk_favorite_user` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_favorite_book` FOREIGN KEY (`book_id`) REFERENCES `book_info` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户收藏表';
+
+-- ============================================================
+-- 7. 订单表
 -- ============================================================
 CREATE TABLE `order_info` (
     `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '订单ID',
@@ -120,7 +137,7 @@ CREATE TABLE `order_info` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单表';
 
 -- ============================================================
--- 7. 订单项表
+-- 8. 订单项表
 -- ============================================================
 CREATE TABLE `order_item` (
     `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '订单项ID',
